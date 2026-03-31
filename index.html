@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BakaresChosenProduct – Honest Tech Reviews</title>
+  <style>
+    :root {
+      --orange: #cc5500;
+      --orange-light: #e06020;
+      --orange-dim: #993d00;
+      --black: #000000;
+      --dark: #0a0a0a;
+      --dark2: #111111;
+      --card: #141414;
+      --grey: #1a1a1a;
+      --text: #ffffff;
+      --muted: #aaaaaa;
+      --border: #2a2a2a;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--dark); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; overflow-x: hidden; }
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 3px; }
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(0,0,0,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 65px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; cursor: pointer;
+    }
+    .nav-logo-icon {
+      width: 38px; height: 38px;
+      background: var(--black);
+      border: 2px solid var(--orange);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .nav-logo-text { color: var(--orange); font-size: 1.1rem; font-weight: 700; letter-spacing: 0.5px; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--orange); text-decoration: none; font-weight: 500; font-size: 0.95rem;
+      padding-bottom: 4px; position: relative; transition: all 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px;
+      background: var(--orange); box-shadow: 0 0 8px var(--orange);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a:hover { color: #fff; text-shadow: 0 0 10px var(--orange); }
+    .nav-mobile-btn { display: none; background: none; border: none; color: var(--orange); font-size: 1.5rem; cursor: pointer; }
+    .nav-mobile-menu { display: none; position: fixed; top: 65px; left: 0; right: 0; background: rgba(0,0,0,0.98); padding: 1.5rem; z-index: 999; border-bottom: 1px solid var(--border); }
+    .nav-mobile-menu a { display: block; color: var(--orange); text-decoration: none; padding: 0.8rem 0; font-size: 1.1rem; border-bottom: 1px solid var(--border); }
+    .nav-mobile-menu.open { display: block; }
+    /* ===== PAGES ===== */
+    .page { display: none; padding-top: 65px; min-height: 100vh; }
+    .page.active { display: block; }
+    /* ===== HERO VIDEO ===== */
+    .hero {
+      position: relative; height: 100vh; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; text-align: center;
+    }
+    .hero video {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.85) 100%);
+      z-index: 1;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 900px; padding: 2rem; }
+    .hero-badge {
+      display: inline-block; background: rgba(204,85,0,0.2); border: 1px solid var(--orange);
+      color: var(--orange); padding: 0.4rem 1.2rem; border-radius: 50px; font-size: 0.85rem;
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.5rem;
+      animation: fadeSlideUp 0.8s ease forwards;
+    }
+    .hero-title {
+      font-size: clamp(2.2rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.1;
+      color: #fff; margin-bottom: 1rem; animation: fadeSlideUp 1s ease 0.2s both;
+    }
+    .hero-title span { color: var(--orange); }
+    .hero-typed {
+      font-size: clamp(1.2rem, 3vw, 1.8rem); color: var(--orange); font-weight: 600; min-height: 2.5rem;
+      animation: fadeSlideUp 1s ease 0.4s both;
+    }
+    .cursor { display: inline-block; width: 2px; height: 1.2em; background: var(--orange); margin-left: 3px; animation: blink 1s infinite; vertical-align: text-bottom; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    .hero-subtitle {
+      color: var(--muted); font-size: 1.1rem; max-width: 600px; margin: 1.2rem auto;
+      animation: fadeSlideUp 1s ease 0.6s both;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; animation: fadeSlideUp 1s ease 0.8s both; }
+    .btn-primary {
+      background: var(--orange); color: #fff; padding: 0.9rem 2rem; border-radius: 8px;
+      border: none; font-size: 1rem; font-weight: 600; cursor: pointer;
+      transition: all 0.3s; text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(204,85,0,0.4); }
+    .btn-outline {
+      background: transparent; color: var(--orange); padding: 0.9rem 2rem; border-radius: 8px;
+      border: 2px solid var(--orange); font-size: 1rem; font-weight: 600; cursor: pointer;
+      transition: all 0.3s; text-decoration: none; display: inline-block;
+    }
+    .btn-outline:hover { background: var(--orange); color: #fff; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(204,85,0,0.3); }
+    .scroll-arrow {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: var(--muted); font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .scroll-arrow span { font-size: 1.5rem; }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-10px)} }
+    /* Ticker */
+    .ticker-wrap {
+      background: var(--black); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      overflow: hidden; padding: 0.8rem 0; white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-block; animation: ticker 30s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    .ticker-item { display: inline-block; margin: 0 2.5rem; color: var(--muted); font-size: 0.85rem; }
+    .ticker-item span { color: var(--orange); margin-right: 0.5rem; }
+    @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+    /* Stats */
+    .stats-bar { background: var(--grey); padding: 2.5rem 2rem; }
+    .stats-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 2rem; text-align: center; }
+    .stat-num { font-size: 2.5rem; font-weight: 800; color: var(--orange); }
+    .stat-label { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
+    /* Section */
+    .section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .section-title span { color: var(--orange); }
+    .section-subtitle { color: var(--muted); margin-bottom: 3rem; }
+    .accent-bar { width: 50px; height: 3px; background: var(--orange); box-shadow: 0 0 10px var(--orange); margin: 0.8rem 0 1rem; }
+    /* Cards */
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; cursor: pointer; transition: all 0.3s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--orange); box-shadow: 0 15px 40px rgba(204,85,0,0.2); }
+    .card-img { width: 100%; height: 200px; object-fit: cover; }
+    .card-body { padding: 1.2rem; }
+    .card-cat { color: var(--orange); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+    .card-title { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; line-height: 1.4; }
+    .card-excerpt { color: var(--muted); font-size: 0.85rem; line-height: 1.6; margin-bottom: 1rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-meta { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.78rem; border-top: 1px solid var(--border); padding-top: 0.8rem; }
+    .card-read { color: var(--orange); font-size: 0.82rem; font-weight: 600; }
+    /* Featured */
+    .featured-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      display: grid; grid-template-columns: 1fr 1fr; cursor: pointer; transition: all 0.3s;
+    }
+    .featured-card:hover { border-color: var(--orange); box-shadow: 0 20px 50px rgba(204,85,0,0.2); }
+    .featured-img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
+    .featured-body { padding: 2rem; display: flex; flex-direction: column; justify-content: center; }
+    .featured-badge { background: var(--orange); color: #fff; padding: 0.3rem 0.8rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; display: inline-block; margin-bottom: 1rem; }
+    .featured-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.3; }
+    .featured-excerpt { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem; }
+    /* Category filter */
+    .cat-filters { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .cat-btn {
+      padding: 0.5rem 1.2rem; border-radius: 50px; border: 1px solid var(--border);
+      background: transparent; color: var(--muted); cursor: pointer; font-size: 0.85rem; transition: all 0.3s;
+    }
+    .cat-btn:hover, .cat-btn.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+    /* Search */
+    .search-wrap { position: relative; max-width: 500px; margin-bottom: 2.5rem; }
+    .search-wrap input {
+      width: 100%; background: var(--card); border: 1px solid var(--border); color: #fff;
+      padding: 0.9rem 1rem 0.9rem 3rem; border-radius: 10px; font-size: 0.95rem; outline: none; transition: all 0.3s;
+    }
+    .search-wrap input:focus { border-color: var(--orange); box-shadow: 0 0 15px rgba(204,85,0,0.2); }
+    .search-wrap input::placeholder { color: var(--muted); }
+    .search-icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 1.1rem; }
+    /* Blog video header */
+    .blog-hero {
+      position: relative; height: 45vh; min-height: 300px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .blog-hero video { position: absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+    .blog-hero-overlay { position:absolute; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.7); z-index:1; }
+    .blog-hero-content { position:relative; z-index:2; text-align:center; padding:2rem; }
+    .blog-hero-content h1 { font-size:clamp(2rem,5vw,3.5rem); font-weight:800; }
+    .blog-hero-content h1 span { color:var(--orange); }
+    .blog-hero-content p { color:var(--muted); margin-top:0.8rem; font-size:1rem; }
+    /* Post page */
+    .post-container { max-width: 820px; margin: 0 auto; padding: 3rem 2rem; }
+    .post-cover { width: 100%; border-radius: 16px; margin-bottom: 2rem; max-height: 400px; object-fit: cover; }
+    .post-cat { color: var(--orange); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .post-title { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; margin: 0.8rem 0; line-height: 1.2; }
+    .post-meta { display: flex; gap: 1.5rem; color: var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .disclosure {
+      background: rgba(204,85,0,0.08); border-left: 4px solid var(--orange);
+      padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem;
+      color: var(--muted); font-size: 0.85rem; line-height: 1.6;
+    }
+    .buy-btn-wrap { margin: 1.5rem 0; }
+    .buy-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--orange); color: #fff; padding: 1rem 2rem; border-radius: 10px;
+      font-size: 1rem; font-weight: 700; text-decoration: none; border: none; cursor: pointer;
+      transition: all 0.3s;
+    }
+    .buy-btn:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(204,85,0,0.4); }
+    .post-content { line-height: 1.9; color: #ddd; font-size: 1rem; }
+    .post-content h2 { color: #fff; font-size: 1.4rem; font-weight: 700; margin: 2rem 0 0.8rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    .post-content p { margin-bottom: 1.2rem; }
+    .post-content strong { color: var(--orange); }
+    /* Products grid */
+    .products-section { margin: 3rem 0; }
+    .products-section h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem; }
+    .products-section h3::before { content: ''; width: 4px; height: 1.2em; background: var(--orange); border-radius: 2px; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap: 1rem; }
+    .product-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; transition: all 0.3s; text-align: center;
+    }
+    .product-card:hover { border-color: var(--orange); transform: translateY(-4px); box-shadow: 0 10px 30px rgba(204,85,0,0.2); }
+    .product-card img { width: 100%; height: 140px; object-fit: cover; }
+    .product-card-body { padding: 0.8rem; }
+    .product-card-name { font-size: 0.82rem; font-weight: 600; color: #fff; margin-bottom: 0.4rem; line-height: 1.4; }
+    .product-card-price { color: var(--orange); font-weight: 700; font-size: 0.9rem; margin-bottom: 0.6rem; }
+    .product-card a { display: block; background: var(--orange); color: #fff; padding: 0.5rem; border-radius: 6px; text-decoration: none; font-size: 0.8rem; font-weight: 600; transition: background 0.3s; }
+    .product-card a:hover { background: var(--orange-light); }
+    /* About page */
+    .about-hero { background: linear-gradient(135deg, var(--black) 0%, var(--grey) 100%); padding: 5rem 2rem; text-align: center; border-bottom: 1px solid var(--border); }
+    .about-hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; }
+    .about-hero h1 span { color: var(--orange); }
+    .about-hero p { color: var(--muted); max-width: 600px; margin: 1rem auto 0; font-size: 1.05rem; line-height: 1.8; }
+    .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; max-width: 1000px; margin: 0 auto; padding: 4rem 2rem; }
+    .about-avatar {
+      width: 220px; height: 220px; border-radius: 50%; border: 4px solid var(--orange);
+      box-shadow: 0 0 30px rgba(204,85,0,0.3);
+      background: linear-gradient(135deg, var(--grey), var(--card));
+      display: flex; align-items: center; justify-content: center; font-size: 5rem; margin: 0 auto;
+    }
+    .about-name { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.3rem; }
+    .about-name span { color: var(--orange); }
+    .about-role { color: var(--orange); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; }
+    .about-bio { color: #ccc; line-height: 1.9; font-size: 1rem; margin-bottom: 1.5rem; }
+    .about-social { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .social-link {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: var(--card); border: 1px solid var(--border); color: var(--orange);
+      padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-size: 0.85rem;
+      transition: all 0.3s;
+    }
+    .social-link:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto; padding: 0 2rem 4rem; }
+    .pillar { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; transition: border-color 0.3s; }
+    .pillar:hover { border-color: var(--orange); }
+    .pillar-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .pillar-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .pillar-text { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+    /* Contact page */
+    .contact-wrap { max-width: 700px; margin: 0 auto; padding: 4rem 2rem; }
+    .contact-wrap h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .contact-wrap h1 span { color: var(--orange); }
+    .contact-form { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; margin-top: 2rem; }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; color: var(--orange); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; background: var(--dark2); border: 1px solid var(--border); color: #fff;
+      padding: 0.9rem 1rem; border-radius: 8px; font-size: 0.95rem; outline: none; transition: all 0.3s;
+      font-family: inherit;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--orange); box-shadow: 0 0 15px rgba(204,85,0,0.15);
+    }
+    .form-group select option { background: var(--dark2); }
+    .form-group textarea { resize: vertical; min-height: 140px; }
+    .email-display { display: flex; align-items: center; gap: 0.8rem; color: var(--muted); font-size: 0.95rem; margin-bottom: 2rem; }
+    .email-display span { color: var(--orange); font-weight: 600; }
+    .success-msg { background: rgba(204,85,0,0.1); border: 1px solid var(--orange); border-radius: 12px; padding: 2rem; text-align: center; display: none; }
+    .success-msg.show { display: block; }
+    .success-msg h3 { color: var(--orange); font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .success-msg p { color: var(--muted); }
+    /* Footer */
+    footer { background: var(--black); border-top: 1px solid var(--border); padding: 4rem 2rem 2rem; }
+    .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand p { color: var(--muted); font-size: 0.88rem; line-height: 1.8; margin: 1rem 0; max-width: 300px; }
+    .footer-social { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .footer-social a {
+      width: 36px; height: 36px; background: var(--grey); border: 1px solid var(--border);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      color: var(--orange); text-decoration: none; font-size: 1rem; transition: all 0.3s;
+    }
+    .footer-social a:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .footer-col h4 { color: var(--orange); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.7rem; }
+    .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: color 0.3s; cursor: pointer; }
+    .footer-col ul li a:hover { color: var(--orange); }
+    .footer-bottom { max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--border); padding-top: 1.5rem; text-align: center; color: var(--muted); font-size: 0.82rem; }
+    .footer-bottom a { color: var(--orange); text-decoration: none; }
+    .newsletter-wrap { background: var(--grey); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; margin-bottom: 3rem; max-width: 1200px; margin-left: auto; margin-right: auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .newsletter-wrap h3 { font-size: 1.1rem; font-weight: 700; }
+    .newsletter-wrap h3 span { color: var(--orange); }
+    .newsletter-wrap p { color: var(--muted); font-size: 0.88rem; margin-top: 0.3rem; }
+    .newsletter-form { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .newsletter-form input {
+      background: var(--dark2); border: 1px solid var(--border); color: #fff;
+      padding: 0.7rem 1rem; border-radius: 8px; font-size: 0.9rem; outline: none;
+      min-width: 220px; transition: border-color 0.3s;
+    }
+    .newsletter-form input:focus { border-color: var(--orange); }
+    /* Animations */
+    @keyframes fadeSlideUp { from{opacity:0; transform:translateY(30px)} to{opacity:1; transform:translateY(0)} }
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    /* Related posts */
+    .related-section { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+    .related-section h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; }
+    .related-section h3 span { color: var(--orange); }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 1rem; }
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-mobile-btn { display: block; }
+      .featured-card { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; text-align: center; }
+      .about-social { justify-content: center; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .newsletter-wrap { flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .hero-btns { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-icon">🧠</div>
+    <span class="nav-logo-text">BakaresChosenProduct</span>
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a onclick="showPage('blog')" id="nav-blog">Blog</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+  <button class="nav-mobile-btn" onclick="toggleMobileMenu()">☰</button>
+</nav>
+<div class="nav-mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');toggleMobileMenu()">Home</a>
+  <a onclick="showPage('blog');toggleMobileMenu()">Blog</a>
+  <a onclick="showPage('about');toggleMobileMenu()">About</a>
+  <a onclick="showPage('contact');toggleMobileMenu()">Contact</a>
+</div>
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+  <!-- Hero with video -->
+  <div class="hero">
+    <video autoplay muted loop playsinline>
+      <source src="https://cdn.coverr.co/videos/coverr-orange-smoke-on-black-background-1592/1080p.mp4" type="video/mp4">
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ Trusted Tech Reviews</div>
+      <h1 class="hero-title">The Most <span>Honest</span> Reviews<br>On The Internet</h1>
+      <div class="hero-typed"><span id="typed-text"></span><span class="cursor"></span></div>
+      <p class="hero-subtitle">No sponsored opinions. No bias. Just real, in-depth reviews on the tech products that matter most.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('blog')">📖 Read Reviews</button>
+        <button class="btn-outline" onclick="showPage('about')">About The Blog</button>
+      </div>
+    </div>
+    <div class="scroll-arrow">
+      <span>↓</span>
+      <small>Scroll</small>
+    </div>
+  </div>
+  <!-- Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stats-grid">
+      <div class="reveal"><div class="stat-num">9+</div><div class="stat-label">In-Depth Reviews</div></div>
+      <div class="reveal"><div class="stat-num">100%</div><div class="stat-label">Honest Opinions</div></div>
+      <div class="reveal"><div class="stat-num">4</div><div class="stat-label">Categories Covered</div></div>
+      <div class="reveal"><div class="stat-num">0</div><div class="stat-label">Sponsored Posts</div></div>
+    </div>
+  </div>
+  <!-- Featured Post -->
+  <div class="section">
+    <div class="reveal">
+      <p class="section-title">⭐ Featured <span>Review</span></p>
+      <div class="accent-bar"></div>
+      <p class="section-subtitle">Our most comprehensive and recommended read this month</p>
+    </div>
+    <div class="featured-card reveal" id="featured-card" onclick=""></div>
+  </div>
+  <!-- Latest Reviews -->
+  <div style="background:var(--dark2); padding: 1px 0;">
+    <div class="section">
+      <div class="reveal">
+        <p class="section-title">Latest <span>Reviews</span></p>
+        <div class="accent-bar"></div>
+        <p class="section-subtitle">Fresh, honest takes on the latest tech products</p>
+      </div>
+      <!-- Category Filter -->
+      <div class="cat-filters reveal" id="home-cats"></div>
+      <div class="cards-grid" id="home-cards"></div>
+    </div>
+  </div>
+  <!-- Newsletter -->
+  <div class="section" style="max-width:100%;padding:3rem 2rem;">
+    <div class="newsletter-wrap reveal">
+      <div>
+        <h3>Stay in the loop — <span>Never Miss a Review</span></h3>
+        <p>Get notified when we publish new honest reviews straight to your inbox.</p>
+      </div>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Enter your email address" />
+        <button class="btn-primary" onclick="alert('Thanks for subscribing! 🎉')">Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <footer id="footer-home"></footer>
+</div>
+<!-- ===== BLOG PAGE ===== -->
+<div class="page" id="page-blog">
+  <div class="blog-hero">
+    <video autoplay muted loop playsinline>
+      <source src="https://cdn.coverr.co/videos/coverr-abstract-orange-liquid-3891/1080p.mp4" type="video/mp4">
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-orange-flowing-liquid-32622-large.mp4" type="video/mp4">
+    </video>
+    <div class="blog-hero-overlay"></div>
+    <div class="blog-hero-content">
+      <h1>All <span>Reviews</span></h1>
+      <p>Honest, in-depth reviews across tech, skincare, lifestyle & more</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="search-wrap reveal">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Search reviews..." oninput="filterBlog()" />
+    </div>
+    <div class="cat-filters reveal" id="blog-cats"></div>
+    <div class="cards-grid" id="blog-cards"></div>
+    <p id="no-results" style="display:none;color:var(--muted);text-align:center;padding:3rem;">No reviews found. Try a different search.</p>
+  </div>
+  <footer id="footer-blog"></footer>
+</div>
+<!-- ===== BLOG POST PAGE ===== -->
+<div class="page" id="page-post">
+  <div class="post-container" id="post-content"></div>
+  <footer id="footer-post"></footer>
+</div>
+<!-- ===== ABOUT PAGE ===== -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="reveal">
+      <h1>About <span>BakaresChosenProduct</span></h1>
+      <p>A place where honest, real-world reviews help you make smarter buying decisions — without the bias.</p>
+    </div>
+  </div>
+  <div class="about-grid reveal">
+    <div style="text-align:center;">
+      <div class="about-avatar">👤</div>
+      <div style="margin-top:1rem;">
+        <div class="about-name">Ayomide <span>Bakare</span></div>
+        <div class="about-role">Founder & Lead Reviewer</div>
+        <div class="about-social">
+          <a href="#" class="social-link">📌 Pinterest</a>
+          <a href="#" class="social-link">📸 Instagram</a>
+          <a href="#" class="social-link">🎵 TikTok</a>
+          <a href="#" class="social-link">▶️ YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:1.8rem;font-weight:800;margin-bottom:1rem;">Why I Started <span style="color:var(--orange)">This Blog</span></h2>
+      <div class="accent-bar"></div>
+      <p class="about-bio">Hi, I'm Ayomide Bakare — the person behind every single review on this site. I've always had a deep passion for tech, spending countless hours researching, testing, and comparing products before making any purchase decision.</p>
+      <p class="about-bio">I started BakaresChosenProduct because I was tired of reading reviews that felt like thinly veiled advertisements. Every product seemed to get a glowing recommendation, regardless of its actual quality. I knew there had to be a better way.</p>
+      <p class="about-bio">My mission is simple: give you the honest, no-nonsense review I wish I had before buying. I personally test every product I review — I don't just read spec sheets. If something is overpriced, I'll say it. If something has a flaw, you'll know about it.</p>
+      <div style="display:flex;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap;">
+        <div style="text-align:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.8rem;">
+          <div style="font-size:2rem;font-weight:800;color:var(--orange);">9+</div>
+          <div style="color:var(--muted);font-size:0.85rem;">Reviews Published</div>
+        </div>
+        <div style="text-align:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.8rem;">
+          <div style="font-size:2rem;font-weight:800;color:var(--orange);">100%</div>
+          <div style="color:var(--muted);font-size:0.85rem;">Honest Opinions</div>
+        </div>
+        <div style="text-align:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.8rem;">
+          <div style="font-size:2rem;font-weight:800;color:var(--orange);">0</div>
+          <div style="color:var(--muted);font-size:0.85rem;">Sponsored Posts</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="padding: 0 2rem 2rem; max-width: 1000px; margin: 0 auto;">
+    <h2 class="reveal" style="font-size:1.5rem;font-weight:800;margin-bottom:1.5rem;">Why Trust <span style="color:var(--orange)">My Reviews?</span></h2>
+    <div class="pillars-grid">
+      <div class="pillar reveal"><div class="pillar-icon">🧪</div><div class="pillar-title">Personally Tested</div><div class="pillar-text">Every product I review has been used in real-world conditions — not just unboxed and photographed.</div></div>
+      <div class="pillar reveal"><div class="pillar-icon">🚫</div><div class="pillar-title">No Sponsored Opinions</div><div class="pillar-text">No brand pays me to say nice things. My reviews reflect what I genuinely think, positive or negative.</div></div>
+      <div class="pillar reveal"><div class="pillar-icon">🔬</div><div class="pillar-title">Research-Backed</div><div class="pillar-text">I compare against competitors, read user feedback, and check long-term reliability data before publishing.</div></div>
+      <div class="pillar reveal"><div class="pillar-icon">🎯</div><div class="pillar-title">Clear Verdicts</div><div class="pillar-text">I give you a clear, actionable verdict — should you buy it, skip it, or wait for the next version?</div></div>
+    </div>
+  </div>
+  <footer id="footer-about"></footer>
+</div>
+<!-- ===== CONTACT PAGE ===== -->
+<div class="page" id="page-contact">
+  <div class="contact-wrap">
+    <div class="reveal">
+      <h1>Get In <span>Touch</span></h1>
+      <div class="accent-bar"></div>
+      <p style="color:var(--muted);margin-bottom:1.5rem;">Have a question, product suggestion, or just want to say hi? I'd love to hear from you.</p>
+      <div class="email-display">📧 <span>AyomideBakare@bakareschosenproduct.com</span></div>
+    </div>
+    <div class="contact-form reveal">
+      <div id="contact-success" class="success-msg">
+        <h3>✅ Message Sent!</h3>
+        <p>Thanks for reaching out! I'll get back to you within 48 hours.</p>
+      </div>
+      <form id="contact-form" onsubmit="submitContact(event)">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="John" required /></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe" required /></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@example.com" required /></div>
+        <div class="form-group">
+          <label>Subject</label>
+          <select required>
+            <option value="">Select a subject...</option>
+            <option>Product Review Request</option>
+            <option>Affiliate Partnership</option>
+            <option>General Inquiry</option>
+            <option>Feedback</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Write your message here..." required></textarea></div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Send Message 🚀</button>
+      </form>
+    </div>
+  </div>
+  <footer id="footer-contact"></footer>
+</div>
+<script>
+// ===== DATA =====
+const posts = [
+  {
+    id:"1", slug:"apple-airpods-pro-2-review",
+    title:"Apple AirPods Pro 2nd Gen Review – Are They Worth It in 2024?",
+    excerpt:"Apple's AirPods Pro 2nd Gen deliver industry-leading ANC, spatial audio, and up to 30 hours of battery life. But is the premium price justified? I tested them for 30 days — here's my honest take.",
+    category:"Tech", date:"June 2, 2025", readTime:"8 min read",
+    coverImage:"https://placehold.co/800x450/1a0800/cc5500?text=AirPods+Pro+2",
+    affiliateLink:"#", affiliateButtonText:"Buy AirPods Pro 2 on Amazon",
+    content:`<p>When Apple released the 2nd generation AirPods Pro, the tech world paid attention — and for good reason. These aren't just incremental upgrades; they represent a genuine leap forward in wireless audio technology.</p><h2>Design & Comfort</h2><p>The AirPods Pro 2 retain the same iconic stem design but now ship with an extra XS ear tip for a more secure fit. After wearing them during workouts, commutes, and long work sessions, I can confidently say the comfort level is outstanding. They stayed put even during intense gym sessions.</p><h2>Active Noise Cancellation (ANC)</h2><p>This is where the AirPods Pro 2 truly shine. Apple's H2 chip powers up to 2x better noise cancellation compared to the first generation. I tested them on a subway, in a café, and on a plane — the results were consistently impressive. External noise virtually disappears.</p><h2>Sound Quality</h2><p>The sound profile is balanced with a slight bass boost — perfect for most genres. Spatial Audio with dynamic head tracking creates a genuinely immersive listening experience.</p><h2>Battery Life</h2><p>Apple claims 6 hours per charge with ANC on, and up to 30 hours with the MagSafe charging case. In real-world testing, I averaged around 5.5 hours with ANC active.</p><h2>Verdict</h2><p>The AirPods Pro 2 are the best wireless earbuds you can buy if you're in the Apple ecosystem. They're expensive, yes — but every penny feels justified.</p><p><strong>Rating: 4.8 / 5 ⭐</strong></p>`,
+    recommendedProducts:[{name:"Apple AirPods Pro (2nd Gen)",price:"$189.00",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=AirPods+Pro+2"},{name:"Apple MagSafe Charger",price:"$29.00",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=MagSafe+Charger"}],
+    allProducts:[{name:"Apple AirPods Pro (2nd Gen)",price:"$189.00",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=AirPods+Pro+2"},{name:"Apple MagSafe Charger",price:"$29.00",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=MagSafe+Charger"},{name:"AirPods Pro Silicone Case",price:"$12.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=AirPods+Case"}]
+  },
+  {
+    id:"2", slug:"samsung-galaxy-s24-ultra-review",
+    title:"Samsung Galaxy S24 Ultra Review – The Ultimate Android Powerhouse",
+    excerpt:"Samsung's Galaxy S24 Ultra packs a 200MP camera, built-in S Pen, and Snapdragon 8 Gen 3 processor. After 3 weeks of daily use, here's whether it deserves your money.",
+    category:"Tech", date:"May 28, 2025", readTime:"10 min read",
+    coverImage:"https://placehold.co/800x450/1a0800/cc5500?text=Galaxy+S24+Ultra",
+    affiliateLink:"#", affiliateButtonText:"Buy Galaxy S24 Ultra on Amazon",
+    content:`<p>Samsung's Galaxy S24 Ultra is not just a smartphone — it's a statement. With a titanium frame, a built-in S Pen, and specs that push the boundaries of what a phone can do, the S24 Ultra is designed for those who want the absolute best.</p><h2>Design & Build Quality</h2><p>The titanium frame is a game-changer. It feels premium in hand, lighter than previous steel builds, and incredibly durable.</p><h2>Display</h2><p>The 6.8-inch QHD+ Dynamic AMOLED 2X display with a 120Hz adaptive refresh rate is simply gorgeous.</p><h2>Camera System</h2><p>The 200MP main sensor is breathtaking. The level of detail captured even in low light is remarkable. The 5x and 10x optical zoom shots look professional-grade.</p><h2>S Pen</h2><p>The built-in S Pen remains one of Samsung's most underrated features. The latency is minimal, making it feel close to writing on paper.</p><h2>Performance & Battery</h2><p>Powered by the Snapdragon 8 Gen 3, everything is blazing fast. Battery life hovers around 1.5 days for moderate users.</p><h2>Verdict</h2><p>The S24 Ultra is the best Android phone money can buy right now.</p><p><strong>Rating: 4.9 / 5 ⭐</strong></p>`,
+    recommendedProducts:[{name:"Samsung Galaxy S24 Ultra",price:"$1,199.00",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=S24+Ultra"},{name:"Samsung 45W USB-C Charger",price:"$34.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Samsung+Charger"}],
+    allProducts:[{name:"Samsung Galaxy S24 Ultra",price:"$1,199.00",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=S24+Ultra"},{name:"Samsung 45W USB-C Charger",price:"$34.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Samsung+Charger"},{name:"Galaxy S24 Ultra Clear Case",price:"$19.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=S24+Case"},{name:"Screen Protector for S24 Ultra",price:"$9.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Screen+Protector"}]
+  },
+  {
+    id:"3", slug:"logitech-mx-master-3s-review",
+    title:"Logitech MX Master 3S Review – The Best Mouse for Productivity?",
+    excerpt:"The Logitech MX Master 3S promises near-silent clicks, 8K DPI, and multi-device connectivity. After using it as my daily driver for a month, here's my honest verdict.",
+    category:"Tech", date:"May 20, 2025", readTime:"7 min read",
+    coverImage:"https://placehold.co/800x450/1a0800/cc5500?text=MX+Master+3S",
+    affiliateLink:"#", affiliateButtonText:"Buy MX Master 3S on Amazon",
+    content:`<p>Productivity mice are a niche market, but Logitech has dominated it for years. The MX Master 3S is their latest flagship — and it's a serious upgrade.</p><h2>Design & Ergonomics</h2><p>The MX Master 3S feels luxurious. The rubberized grip, sculpted thumb rest, and overall weight distribution make it one of the most comfortable mice I've ever used. Long work sessions caused zero fatigue.</p><h2>Clicks & Scroll Wheel</h2><p>The silent clicks are genuinely quiet — about 90% quieter than standard mice. The MagSpeed electromagnetic scroll wheel is addictive.</p><h2>Precision & Tracking</h2><p>The 8,000 DPI sensor tracks perfectly on virtually any surface — including glass.</p><h2>Multi-Device Connectivity</h2><p>Connect up to 3 devices via Bluetooth or the included USB receiver, and switch between them instantly.</p><h2>Battery Life</h2><p>Logitech claims 70 days on a full charge — I've been using it for a month and it's still at 60%.</p><h2>Verdict</h2><p>If you work long hours at a computer, the MX Master 3S is the best mouse investment you can make.</p><p><strong>Rating: 4.8 / 5 ⭐</strong></p>`,
+    recommendedProducts:[{name:"Logitech MX Master 3S",price:"$99.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=MX+Master+3S"},{name:"Logitech MX Keys Keyboard",price:"$109.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=MX+Keys"}],
+    allProducts:[{name:"Logitech MX Master 3S",price:"$99.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=MX+Master+3S"},{name:"Logitech MX Keys Keyboard",price:"$109.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=MX+Keys"},{name:"Large Desk Mouse Pad",price:"$24.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Mouse+Pad"}]
+  },
+  {
+    id:"4", slug:"anker-powercore-26800-review",
+    title:"Anker PowerCore 26800 Review – The Power Bank That Never Dies",
+    excerpt:"With 26,800mAh capacity and triple USB ports, the Anker PowerCore 26800 promises to keep all your devices charged for days. Does it deliver?",
+    category:"Tech", date:"May 14, 2025", readTime:"6 min read",
+    coverImage:"https://placehold.co/800x450/1a0800/cc5500?text=Anker+PowerCore",
+    affiliateLink:"#", affiliateButtonText:"Buy Anker PowerCore on Amazon",
+    content:`<p>Anker has long been the gold standard for third-party charging accessories, and the PowerCore 26800 is one of their flagship power banks.</p><h2>Capacity & Ports</h2><p>The 26,800mAh capacity is genuinely massive. I was able to charge an iPhone 15 Pro from 0–100% approximately 6 times before the power bank died. It features 3 USB-A output ports.</p><h2>Charging Speed</h2><p>Each port supports up to 12W output, and Anker's PowerIQ technology intelligently optimizes charging speed per device.</p><h2>Build Quality</h2><p>The matte black finish looks premium and resists fingerprints well. At 630g, it's on the heavier side — think of it as a travel companion for long trips.</p><h2>Input Charging Speed</h2><p>Charging the power bank itself takes around 6–7 hours. The older Micro-USB port feels dated compared to newer USB-C competitors.</p><h2>Verdict</h2><p>If raw capacity is your priority, the Anker PowerCore 26800 delivers without question.</p><p><strong>Rating: 4.5 / 5 ⭐</strong></p>`,
+    recommendedProducts:[{name:"Anker PowerCore 26800",price:"$65.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Anker+26800"},{name:"Anker USB-C Cable (6ft)",price:"$12.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Anker+Cable"}],
+    allProducts:[{name:"Anker PowerCore 26800",price:"$65.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Anker+26800"},{name:"Anker USB-C Cable (6ft)",price:"$12.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Anker+Cable"},{name:"Anker 65W GaN Charger",price:"$35.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Anker+GaN"}]
+  },
+  {
+    id:"5", slug:"kindle-paperwhite-2023-review",
+    title:"Kindle Paperwhite (2023) Review – The Best E-Reader Money Can Buy",
+    excerpt:"Amazon's 2023 Kindle Paperwhite features a larger 6.8-inch display, adjustable warm light, and weeks of battery life. If you love reading, this review is for you.",
+    category:"Tech", date:"May 7, 2025", readTime:"7 min read",
+    coverImage:"https://placehold.co/800x450/1a0800/cc5500?text=Kindle+Paperwhite",
+    affiliateLink:"#", affiliateButtonText:"Buy Kindle Paperwhite on Amazon",
+    content:`<p>The Kindle Paperwhite has been Amazon's best-selling e-reader for years, and the 2023 edition refines what was already a near-perfect product.</p><h2>Display</h2><p>The 6.8-inch 300 PPI E-ink display is razor sharp. Text looks indistinguishable from printed paper — no eye strain even after hours of reading. The adjustable warm light is perfect for nighttime reading.</p><h2>Design & Waterproofing</h2><p>At just 205g, the Paperwhite is incredibly light. The IPX8 waterproofing means you can read in the bath, by the pool, or in the rain without worry.</p><h2>Storage & Battery</h2><p>The 16GB model holds thousands of books. Battery life: Amazon claims up to 12 weeks — in real-world testing I'm getting 8–10 weeks per charge.</p><h2>Amazon Ecosystem</h2><p>Access to the Kindle store, Kindle Unlimited, Audible audiobooks, and library borrowing makes the ecosystem second to none.</p><h2>Verdict</h2><p>The Kindle Paperwhite 2023 is the definitive e-reader. If you read books, this is the best tech investment you'll make all year.</p><p><strong>Rating: 4.9 / 5 ⭐</strong></p>`,
+    recommendedProducts:[{name:"Kindle Paperwhite (2023)",price:"$139.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Kindle+PW"},{name:"Kindle Paperwhite Leather Cover",price:"$49.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Kindle+Cover"}],
+    allProducts:[{name:"Kindle Paperwhite (2023)",price:"$139.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Kindle+PW"},{name:"Kindle Paperwhite Leather Cover",price:"$49.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Kindle+Cover"},{name:"Kindle Unlimited (1 Month)",price:"$11.99/mo",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=KU"}]
+  },
+  {
+    id:"6", slug:"sony-wh1000xm5-review",
+    title:"Sony WH-1000XM5 Review – Kings of Over-Ear Noise Cancellation",
+    excerpt:"Sony's WH-1000XM5 headphones feature industry-leading ANC with 8 microphones, 30-hour battery, and Hi-Res Audio. After weeks of use, here's the full breakdown.",
+    category:"Tech", date:"April 30, 2025", readTime:"9 min read",
+    coverImage:"https://placehold.co/800x450/1a0800/cc5500?text=Sony+XM5",
+    affiliateLink:"#", affiliateButtonText:"Buy Sony WH-1000XM5 on Amazon",
+    content:`<p>Sony's WH-1000XM5 represent the pinnacle of consumer noise-cancelling headphones. These are the headphones that professionals, frequent travelers, and audiophiles consistently recommend.</p><h2>Active Noise Cancellation</h2><p>With 8 microphones and two processors dedicated solely to noise cancellation, the XM5 deliver the best ANC I've tested. On a transatlantic flight, the engine drone was completely eliminated.</p><h2>Sound Quality</h2><p>The sound signature is warm and spacious with excellent detail across all frequencies. Hi-Res Audio support via a wired connection elevates the experience further.</p><h2>Comfort</h2><p>The XM5 introduced a new headband design that distributes weight more evenly. After 4–5 hour listening sessions, my ears weren't tired.</p><h2>Call Quality</h2><p>Video calls and phone calls sounded clear on both ends. The AI-based noise suppression intelligently reduces background noise during calls.</p><h2>Battery Life</h2><p>30 hours with ANC on is exceptional. A quick 3-minute charge gives 3 hours of playback.</p><h2>Verdict</h2><p>The Sony WH-1000XM5 are the best over-ear headphones available today.</p><p><strong>Rating: 5.0 / 5 ⭐</strong></p>`,
+    recommendedProducts:[{name:"Sony WH-1000XM5",price:"$279.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Sony+XM5"},{name:"Sony Carrying Case",price:"$29.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Sony+Case"}],
+    allProducts:[{name:"Sony WH-1000XM5",price:"$279.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Sony+XM5"},{name:"Sony Carrying Case",price:"$29.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Sony+Case"},{name:"3.5mm Audio Cable",price:"$8.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Audio+Cable"}]
+  },
+  {
+    id:"7", slug:"apple-watch-series-9-review",
+    title:"Apple Watch Series 9 Review – The Smartwatch That Does It All",
+    excerpt:"The Apple Watch Series 9 brings the new S9 chip, Double Tap gesture, and brighter always-on display. Is it worth upgrading? I wore it for a month to find out.",
+    category:"Tech", date:"April 22, 2025", readTime:"8 min read",
+    coverImage:"https://placehold.co/800x450/1a0800/cc5500?text=Apple+Watch+S9",
+    affiliateLink:"#", affiliateButtonText:"Buy Apple Watch Series 9 on Amazon",
+    content:`<p>The Apple Watch Series 9 is Apple's most refined smartwatch to date. Building on an already excellent foundation, the Series 9 introduces meaningful new features.</p><h2>New S9 Chip & Double Tap</h2><p>The new S9 chip enables Double Tap — a gesture that lets you control the watch by tapping your index finger and thumb together, accepting calls and stopping timers without touching the screen.</p><h2>Display</h2><p>The Always-On Retina display now reaches 2,000 nits — double the Series 8 — making it easily readable in direct sunlight.</p><h2>Health & Fitness Tracking</h2><p>Crash detection, fall detection, ECG, blood oxygen monitoring, and temperature sensing all perform reliably. Workout tracking for over 80 workout types is comprehensive.</p><h2>Battery Life</h2><p>Apple claims 18 hours — in practice, I consistently hit 20–22 hours with the always-on display enabled.</p><h2>Verdict</h2><p>The Apple Watch Series 9 is the best smartwatch you can buy for iPhone users.</p><p><strong>Rating: 4.7 / 5 ⭐</strong></p>`,
+    recommendedProducts:[{name:"Apple Watch Series 9 (45mm)",price:"$399.00",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Watch+S9"},{name:"Apple Watch Sport Band",price:"$29.00",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Sport+Band"}],
+    allProducts:[{name:"Apple Watch Series 9 (45mm)",price:"$399.00",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Watch+S9"},{name:"Apple Watch Sport Band",price:"$29.00",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Sport+Band"},{name:"Apple Watch Magnetic Charger",price:"$29.00",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Watch+Charger"},{name:"Tempered Glass Screen Protector",price:"$14.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Screen+Guard"}]
+  },
+  {
+    id:"8", slug:"razer-deathadder-v3-review",
+    title:"Razer DeathAdder V3 Review – The Best Gaming Mouse Under $100?",
+    excerpt:"The Razer DeathAdder V3 is a featherweight gaming mouse at just 59g, featuring the Focus Pro 30K optical sensor and HyperSpeed wireless tech.",
+    category:"Tech", date:"April 15, 2025", readTime:"7 min read",
+    coverImage:"https://placehold.co/800x450/1a0800/cc5500?text=Razer+DeathAdder+V3",
+    affiliateLink:"#", affiliateButtonText:"Buy Razer DeathAdder V3 on Amazon",
+    content:`<p>Razer's DeathAdder line is legendary in gaming circles, and the V3 takes everything great about the series and makes it lighter, faster, and more precise. At just 59g, this is one of the lightest ergonomic gaming mice ever made.</p><h2>Design & Weight</h2><p>The DeathAdder V3 ditches RGB lighting in favour of a clean, minimalist aesthetic. The result is a mouse that looks professional and sheds unnecessary weight.</p><h2>Sensor Performance</h2><p>The Focus Pro 30K optical sensor: 30,000 DPI, 750 IPS tracking speed, and intelligent surface calibration. In competitive FPS games, the precision was faultless.</p><h2>HyperSpeed Wireless</h2><p>Razer's HyperSpeed wireless technology offers sub-1ms latency. The 90-hour battery life is exceptional for a wireless gaming mouse.</p><h2>Ergonomics</h2><p>The right-handed ergonomic shape with a pronounced thumb rest makes this one of the most comfortable gaming mice for palm and claw grippers.</p><h2>Verdict</h2><p>The best gaming mouse under $100 — and arguably the best gaming mouse, period.</p><p><strong>Rating: 4.8 / 5 ⭐</strong></p>`,
+    recommendedProducts:[{name:"Razer DeathAdder V3",price:"$79.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=DeathAdder+V3"},{name:"Razer Gigantus V2 Mouse Pad",price:"$24.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Razer+Pad"}],
+    allProducts:[{name:"Razer DeathAdder V3",price:"$79.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=DeathAdder+V3"},{name:"Razer Gigantus V2 Mouse Pad",price:"$24.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Razer+Pad"},{name:"Razer BlackShark V2 Headset",price:"$69.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=BlackShark+V2"}]
+  },
+  {
+    id:"9", slug:"ipad-pro-m4-review",
+    title:"iPad Pro M4 (2024) Review – The Most Powerful Tablet Ever Made",
+    excerpt:"Apple's iPad Pro M4 features the insanely powerful M4 chip, an Ultra Retina XDR OLED display, and a razor-thin 5.1mm design. Here's whether it's worth the premium price.",
+    category:"Tech", date:"April 8, 2025", readTime:"10 min read",
+    coverImage:"https://placehold.co/800x450/1a0800/cc5500?text=iPad+Pro+M4",
+    affiliateLink:"#", affiliateButtonText:"Buy iPad Pro M4 on Amazon",
+    content:`<p>The iPad Pro M4 is Apple's most ambitious iPad yet. With the M4 chip crammed into a 5.1mm thin body with a tandem OLED display, this is a device that pushes the boundaries of what's technically possible in a tablet.</p><h2>Design & Build</h2><p>At 5.1mm, the 13-inch iPad Pro M4 is the thinnest Apple product ever made. The all-aluminium build is rigid and premium.</p><h2>Ultra Retina XDR OLED Display</h2><p>The tandem OLED display achieves 1,000 nits of full-screen brightness and 1,600 nits peak. Colours are vivid and accurate, blacks are absolute, and the ProMotion 120Hz refresh rate makes every interaction buttery smooth.</p><h2>M4 Performance</h2><p>The M4 chip is simply overkill for a tablet. Video editing 4K footage, running complex Procreate canvases, and demanding apps simultaneously was effortless.</p><h2>Apple Pencil Pro Compatibility</h2><p>The new Apple Pencil Pro with squeeze gesture and Find My support elevates creative workflows significantly.</p><h2>Battery & Everyday Use</h2><p>Battery life holds up well — around 10–12 hours for typical use.</p><h2>Verdict</h2><p>The iPad Pro M4 is the greatest tablet ever made. If you're a creative professional, this is transformative.</p><p><strong>Rating: 4.9 / 5 ⭐</strong></p>`,
+    recommendedProducts:[{name:"iPad Pro M4 13-inch",price:"$1,299.00",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=iPad+Pro+M4"},{name:"Apple Pencil Pro",price:"$129.00",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Pencil+Pro"}],
+    allProducts:[{name:"iPad Pro M4 13-inch",price:"$1,299.00",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=iPad+Pro+M4"},{name:"Apple Pencil Pro",price:"$129.00",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Pencil+Pro"},{name:"Magic Keyboard for iPad Pro",price:"$299.00",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Magic+KB"},{name:"iPad Pro Folio Case",price:"$59.99",affiliateLink:"#",image:"https://placehold.co/300x300/1a1a1a/cc5500?text=Folio+Case"}]
+  }
+];
+const categories = ["All", "Tech", "Skincare", "Home & Lifestyle", "Best Deals"];
+// ===== STATE =====
+let currentPage = 'home';
+let activeCat = 'All';
+let blogActiveCat = 'All';
+// ===== FOOTER HTML =====
+function footerHTML() {
+  return `
+    <div style="max-width:1200px;margin:0 auto 2rem;background:#111;border:1px solid #2a2a2a;border-radius:12px;padding:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;">
+      <div><h3 style="font-size:1.1rem;font-weight:700;">Stay in the loop — <span style="color:#cc5500;">Never Miss a Review</span></h3><p style="color:#aaa;font-size:0.88rem;margin-top:0.3rem;">Get notified when we publish new honest reviews.</p></div>
+      <div style="display:flex;gap:0.8rem;flex-wrap:wrap;"><input type="email" placeholder="Enter your email" style="background:#0a0a0a;border:1px solid #2a2a2a;color:#fff;padding:0.7rem 1rem;border-radius:8px;font-size:0.9rem;outline:none;min-width:200px;" /><button class="btn-primary" onclick="alert('Thanks for subscribing! 🎉')" style="background:#cc5500;color:#fff;padding:0.7rem 1.5rem;border-radius:8px;border:none;cursor:pointer;font-weight:600;">Subscribe</button></div>
+    </div>
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:3rem;flex-wrap:wrap;">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem;cursor:pointer;" onclick="showPage('home')">
+          <div style="width:38px;height:38px;background:#000;border:2px solid #cc5500;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">🧠</div>
+          <span style="color:#cc5500;font-size:1rem;font-weight:700;">BakaresChosenProduct</span>
+        </div>
+        <p style="color:#aaa;font-size:0.88rem;line-height:1.8;max-width:300px;">Honest, in-depth tech reviews to help you make smarter buying decisions. No sponsored opinions. Ever.</p>
+        <div style="display:flex;gap:0.8rem;margin-top:1rem;flex-wrap:wrap;">
+          <a href="#" style="width:36px;height:36px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#cc5500;text-decoration:none;font-size:1rem;transition:all 0.3s;" onmouseover="this.style.background='#cc5500';this.style.color='#fff'" onmouseout="this.style.background='#1a1a1a';this.style.color='#cc5500'">📌</a>
+          <a href="#" style="width:36px;height:36px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#cc5500;text-decoration:none;font-size:1rem;transition:all 0.3s;" onmouseover="this.style.background='#cc5500';this.style.color='#fff'" onmouseout="this.style.background='#1a1a1a';this.style.color='#cc5500'">📸</a>
+          <a href="#" style="width:36px;height:36px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#cc5500;text-decoration:none;font-size:1rem;transition:all 0.3s;" onmouseover="this.style.background='#cc5500';this.style.color='#fff'" onmouseout="this.style.background='#1a1a1a';this.style.color='#cc5500'">🎵</a>
+          <a href="#" style="width:36px;height:36px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#cc5500;text-decoration:none;font-size:1rem;transition:all 0.3s;" onmouseover="this.style.background='#cc5500';this.style.color='#fff'" onmouseout="this.style.background='#1a1a1a';this.style.color='#cc5500'">▶️</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:#cc5500;font-size:0.9rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:1.2rem;">Quick Links</h4>
+        <ul style="list-style:none;">
+          <li style="margin-bottom:0.7rem;"><a onclick="showPage('home')" style="color:#aaa;text-decoration:none;font-size:0.88rem;cursor:pointer;" onmouseover="this.style.color='#cc5500'" onmouseout="this.style.color='#aaa'">Home</a></li>
+          <li style="margin-bottom:0.7rem;"><a onclick="showPage('blog')" style="color:#aaa;text-decoration:none;font-size:0.88rem;cursor:pointer;" onmouseover="this.style.color='#cc5500'" onmouseout="this.style.color='#aaa'">All Reviews</a></li>
+          <li style="margin-bottom:0.7rem;"><a onclick="showPage('about')" style="color:#aaa;text-decoration:none;font-size:0.88rem;cursor:pointer;" onmouseover="this.style.color='#cc5500'" onmouseout="this.style.color='#aaa'">About</a></li>
+          <li style="margin-bottom:0.7rem;"><a onclick="showPage('contact')" style="color:#aaa;text-decoration:none;font-size:0.88rem;cursor:pointer;" onmouseover="this.style.color='#cc5500'" onmouseout="this.style.color='#aaa'">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:#cc5500;font-size:0.9rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:1.2rem;">Categories</h4>
+        <ul style="list-style:none;">
+          ${categories.filter(c=>c!=='All').map(c=>`<li style="margin-bottom:0.7rem;"><a onclick="showPage('blog')" style="color:#aaa;text-decoration:none;font-size:0.88rem;cursor:pointer;" onmouseover="this.style.color='#cc5500'" onmouseout="this.style.color='#aaa'">${c}</a></li>`).join('')}
+        </ul>
+      </div>
+    </div>
+    <div style="max-width:1200px;margin:0 auto;border-top:1px solid #2a2a2a;padding-top:1.5rem;text-align:center;color:#aaa;font-size:0.82rem;">
+      <p style="margin-bottom:0.5rem;">⚠️ <em>This site contains affiliate links. We may earn a small commission at no extra cost to you when you purchase through our links.</em></p>
+      <p>© 2025 BakaresChosenProduct. All rights reserved. | <a href="#" style="color:#cc5500;text-decoration:none;">Privacy Policy</a> | <a href="#" style="color:#cc5500;text-decoration:none;">Disclaimer</a></p>
+    </div>
+  `;
+}
+// ===== CARD HTML =====
+function cardHTML(post) {
+  return `
+    <div class="card" onclick="showPost('${post.id}')">
+      <img class="card-img" src="${post.coverImage}" alt="${post.title}" loading="lazy" />
+      <div class="card-body">
+        <div class="card-cat">${post.category}</div>
+        <div class="card-title">${post.title}</div>
+        <div class="card-excerpt">${post.excerpt}</div>
+        <div class="card-meta">
+          <span>📅 ${post.date}</span>
+          <span class="card-read">⏱ ${post.readTime}</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+// ===== PAGE NAVIGATION =====
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  const navEl = document.getElementById('nav-' + page);
+  if(navEl) navEl.classList.add('active');
+  currentPage = page;
+  window.scrollTo(0, 0);
+  setTimeout(initReveal, 100);
+}
+function showPost(id) {
+  const post = posts.find(p => p.id === id);
+  if (!post) return;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('nav-blog').classList.add('active');
+  const related = posts.filter(p => p.id !== id).slice(0, 3);
+  document.getElementById('post-content').innerHTML = `
+    <div class="reveal">
+      <button onclick="showPage('blog')" style="background:none;border:1px solid #2a2a2a;color:#aaa;padding:0.5rem 1rem;border-radius:8px;cursor:pointer;margin-bottom:2rem;display:flex;align-items:center;gap:0.5rem;font-size:0.88rem;" onmouseover="this.style.borderColor='#cc5500';this.style.color='#cc5500'" onmouseout="this.style.borderColor='#2a2a2a';this.style.color='#aaa'">← Back to Blog</button>
+      <img class="post-cover" src="${post.coverImage}" alt="${post.title}" />
+      <div class="post-cat">${post.category}</div>
+      <h1 class="post-title">${post.title}</h1>
+      <div class="post-meta">
+        <span>📅 ${post.date}</span>
+        <span>⏱ ${post.readTime}</span>
+      </div>
+      <div class="disclosure">⚠️ <strong>Affiliate Disclosure:</strong> This post contains affiliate links. If you make a purchase through these links, we may earn a small commission at no extra cost to you. This helps support the blog and allows us to continue providing honest, independent reviews.</div>
+      <div class="buy-btn-wrap">
+        <a href="${post.affiliateLink}" class="buy-btn" target="_blank" rel="noopener noreferrer">🛒 ${post.affiliateButtonText}</a>
+      </div>
+    </div>
+    <div class="post-content reveal">${post.content}</div>
+    <div class="buy-btn-wrap reveal">
+      <a href="${post.affiliateLink}" class="buy-btn" target="_blank" rel="noopener noreferrer">🛒 ${post.affiliateButtonText}</a>
+    </div>
+    <div class="products-section reveal">
+      <h3>Recommended Products</h3>
+      <div class="products-grid">
+        ${post.recommendedProducts.map(p => `
+          <div class="product-card">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+            <div class="product-card-body">
+              <div class="product-card-name">${p.name}</div>
+              <div class="product-card-price">${p.price}</div>
+              <a href="${p.affiliateLink}" target="_blank" rel="noopener noreferrer">Buy on Amazon 🛒</a>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="products-section reveal">
+      <h3>All Products Mentioned</h3>
+      <div class="products-grid">
+        ${post.allProducts.map(p => `
+          <div class="product-card">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+            <div class="product-card-body">
+              <div class="product-card-name">${p.name}</div>
+              <div class="product-card-price">${p.price}</div>
+              <a href="${p.affiliateLink}" target="_blank" rel="noopener noreferrer">Buy on Amazon 🛒</a>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="related-section reveal">
+      <h3>More <span>Reviews</span> You Might Like</h3>
+      <div class="related-grid">
+        ${related.map(p => `
+          <div class="card" onclick="showPost('${p.id}')">
+            <img class="card-img" src="${p.coverImage}" alt="${p.title}" loading="lazy" style="height:150px;" />
+            <div class="card-body">
+              <div class="card-cat">${p.category}</div>
+              <div class="card-title" style="font-size:0.88rem;">${p.title}</div>
+              <div class="card-meta" style="margin-top:0.8rem;">
+                <span>📅 ${p.date}</span>
+                <span class="card-read">${p.readTime}</span>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('footer-post').innerHTML = footerHTML();
+  document.getElementById('page-post').classList.add('active');
+  window.scrollTo(0, 0);
+  setTimeout(initReveal, 100);
+}
+// ===== MOBILE MENU =====
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+// ===== TYPING ANIMATION =====
+const typedPhrases = ["Honest.", "Unbiased.", "In-Depth.", "Trusted.", "Research-Backed."];
+let phraseIndex = 0, charIndex = 0, isDeleting = false;
+function typeWriter() {
+  const el = document.getElementById('typed-text');
+  if (!el) return;
+  const phrase = typedPhrases[phraseIndex];
+  if (isDeleting) {
+    el.textContent = phrase.substring(0, charIndex - 1);
+    charIndex--;
+  } else {
+    el.textContent = phrase.substring(0, charIndex + 1);
+    charIndex++;
+  }
+  let speed = isDeleting ? 60 : 100;
+  if (!isDeleting && charIndex === phrase.length) { speed = 1800; isDeleting = true; }
+  else if (isDeleting && charIndex === 0) { isDeleting = false; phraseIndex = (phraseIndex + 1) % typedPhrases.length; speed = 300; }
+  setTimeout(typeWriter, speed);
+}
+// ===== TICKER =====
+function buildTicker() {
+  const track = document.getElementById('ticker-track');
+  if (!track) return;
+  const items = posts.map(p => `<span class="ticker-item"><span>★</span>${p.title}</span>`).join('');
+  track.innerHTML = items + items;
+}
+// ===== FEATURED POST =====
+function buildFeatured() {
+  const post = posts[0];
+  const el = document.getElementById('featured-card');
+  if (!el) return;
+  el.onclick = () => showPost(post.id);
+  el.innerHTML = `
+    <img class="featured-img" src="${post.coverImage}" alt="${post.title}" loading="lazy" />
+    <div class="featured-body">
+      <span class="featured-badge">⭐ Featured Review</span>
+      <div class="card-cat" style="margin-bottom:0.5rem;">${post.category}</div>
+      <div class="featured-title">${post.title}</div>
+      <div class="featured-excerpt">${post.excerpt}</div>
+      <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="event.stopPropagation();showPost('${post.id}')">Read Full Review →</button>
+        <span style="color:#aaa;font-size:0.82rem;">📅 ${post.date} · ⏱ ${post.readTime}</span>
+      </div>
+    </div>
+  `;
+}
+// ===== CATEGORY FILTER BUTTONS =====
+function buildCatFilters(containerId, onFilter) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = categories.map(cat => `
+    <button class="cat-btn ${cat==='All'?'active':''}" onclick="(${onFilter.toString()})('${cat}', this)">${cat}</button>
+  `).join('');
+}
+// ===== HOME CARDS =====
+let homeActiveCat = 'All';
+function buildHomeCards(cat='All') {
+  homeActiveCat = cat;
+  const filtered = cat === 'All' ? posts : posts.filter(p => p.category === cat);
+  document.getElementById('home-cards').innerHTML = filtered.map(p => cardHTML(p)).join('');
+}
+function homeFilter(cat, btn) {
+  document.querySelectorAll('#home-cats .cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildHomeCards(cat);
+}
+// ===== BLOG CARDS & SEARCH =====
+function buildBlogCards() {
+  const query = (document.getElementById('search-input')?.value || '').toLowerCase();
+  const filtered = posts.filter(p => {
+    const matchCat = blogActiveCat === 'All' || p.category === blogActiveCat;
+    const matchSearch = !query || p.title.toLowerCase().includes(query) || p.excerpt.toLowerCase().includes(query);
+    return matchCat && matchSearch;
+  });
+  document.getElementById('blog-cards').innerHTML = filtered.map(p => cardHTML(p)).join('');
+  const noRes = document.getElementById('no-results');
+  if (noRes) noRes.style.display = filtered.length === 0 ? 'block' : 'none';
+}
+function filterBlog() { buildBlogCards(); }
+function blogFilter(cat, btn) {
+  document.querySelectorAll('#blog-cats .cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  blogActiveCat = cat;
+  buildBlogCards();
+}
+// ===== SCROLL REVEAL =====
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  els.forEach(el => observer.observe(el));
+}
+// ===== CONTACT FORM =====
+function submitContact(e) {
+  e.preventDefault();
+  document.getElementById('contact-form').style.display = 'none';
+  document.getElementById('contact-success').classList.add('show');
+}
+// ===== INIT =====
+function init() {
+  // Build footers
+  ['home','blog','about','contact'].forEach(id => {
+    const el = document.getElementById('footer-' + id);
+    if (el) el.innerHTML = footerHTML();
+  });
+  buildTicker();
+  buildFeatured();
+  // Build home category filter
+  const homeCats = document.getElementById('home-cats');
+  if (homeCats) {
+    homeCats.innerHTML = categories.map(cat => `
+      <button class="cat-btn ${cat==='All'?'active':''}" onclick="homeFilter('${cat}', this)">${cat}</button>
+    `).join('');
+  }
+  buildHomeCards();
+  // Build blog category filter
+  const blogCats = document.getElementById('blog-cats');
+  if (blogCats) {
+    blogCats.innerHTML = categories.map(cat => `
+      <button class="cat-btn ${cat==='All'?'active':''}" onclick="blogFilter('${cat}', this)">${cat}</button>
+    `).join('');
+  }
+  buildBlogCards();
+  typeWriter();
+  initReveal();
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
